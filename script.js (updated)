@@ -1,0 +1,27 @@
+// ...
+
+// Logic layer: handles filtering and data transformation
+function filterProjects(projects, languageFilter, difficultyFilter) {
+    return projects.filter(project => {
+        const languageMatch = languageFilter === 'all' || project.language === languageFilter;
+        const difficultyMatch = difficultyFilter === 'all' || project.difficulty === difficultyFilter;
+        return languageMatch && difficultyMatch;
+    });
+}
+
+const filterProjectsMemoized = memoize(filterProjects);
+
+// ...
+
+// Event listeners
+document.getElementById('language').addEventListener('change', event => {
+    languageFilter = event.target.value;
+    const filteredProjects = filterProjectsMemoized(projects, languageFilter, difficultyFilter);
+    renderProjectCards(filteredProjects);
+});
+
+document.getElementById('difficulty').addEventListener('change', event => {
+    difficultyFilter = event.target.value;
+    const filteredProjects = filterProjectsMemoized(projects, languageFilter, difficultyFilter);
+    renderProjectCards(filteredProjects);
+});
