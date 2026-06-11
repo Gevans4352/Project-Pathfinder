@@ -1,0 +1,11 @@
+/* Add styles for trending projects section */
+#trending-projects {
+  background-color: #f0f0f0;
+  padding: 20px;
+  border: 1px solid #ddd;
+}
+
+#trending-projects h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}

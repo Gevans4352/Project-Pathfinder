@@ -1,34 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Pathfinder</title>
-  <link rel="stylesheet" href="./index.css">
+<!-- Add a toggle button for sorting -->
+<button id="sort-button" onclick="toggleSorting(projects)">Sort by Difficulty</button>
 
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>Project Pathfinder</h1>
-      <button class="theme-toggle" onclick="toggleTheme()">🌙 Theme</button>
-    </header>
-
-    <div class="filters">
-      <div class="filter-row">
-        <span class="filter-label">Language</span>
-        <div id="langFilters"></div>
-      </div>
-      <div class="filter-row">
-        <span class="filter-label">Difficulty</span>
-        <div id="diffFilters"></div>
-      </div>
-    </div>
-
-    <div class="count" id="count">0 projects</div>
-
-    <div class="grid" id="grid"></div>
-  </div>
-<script src="./index.js"></script>
-</body>
-</html>
+<!-- Add a section for trending projects -->
+<div id="trending-projects"></div>
