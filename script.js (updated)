@@ -1,0 +1,30 @@
+// ...
+
+// Function to render repository cards
+function renderRepositoryCards(repositories) {
+  const repositoryContainer = document.getElementById('repositories');
+  repositoryContainer.innerHTML = '';
+  repositories.forEach((repository) => {
+    const repositoryCard = document.createElement('div');
+    repositoryCard.classList.add('repository');
+    repositoryCard.innerHTML = `
+      <h2 class="name">${repository.name}</h2>
+      <p class="description">${repository.description}</p>
+      <p class="stars">${repository.stargazers_count} stars</p>
+    `;
+    repositoryContainer.appendChild(repositoryCard);
+  });
+}
+
+// Fetch repositories and render cards
+async function displayRepositories() {
+  try {
+    const repositories = await fetchRepositories();
+    const repositoryMetadata = await Promise.all(repositories.map((repository) => getRepositoryMetadata(repository)));
+    renderRepositoryCards(repositoryMetadata);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+displayRepositories();
